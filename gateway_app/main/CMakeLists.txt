@@ -1,0 +1,28 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "bridge.c"
+        "eth_manager.c"
+        "net_manager.c"
+        "thread_coap.c"
+        "bacnet_port.c"
+        "bacnet_task.c"
+        "provision_server.c"
+        "metrics.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        openthread
+        esp_netif
+        esp_eth
+        esp_wifi
+        esp_event
+        esp_http_server
+        esp_timer
+        vfs
+        nvs_flash
+        driver
+        json
+        spiffs
+        bacnet_stack
+        espressif__esp_rcp_update
+)

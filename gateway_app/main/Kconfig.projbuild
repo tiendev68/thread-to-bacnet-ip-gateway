@@ -1,0 +1,71 @@
+menu "Gateway App"
+
+    menu "Ethernet (W5500)"
+        config ETH_USE_STATIC_IP
+            bool "Dùng static IP (tắt DHCP)"
+            default n
+            help
+                Bật khi không có DHCP server (ví dụ: test trực tiếp với YABE qua switch nhỏ).
+                Nhớ chọn IP cùng subnet với PC chạy YABE.
+
+        config ETH_STATIC_IP
+            string "Static IP address"
+            default "192.168.1.200"
+            depends on ETH_USE_STATIC_IP
+
+        config ETH_STATIC_MASK
+            string "Subnet mask"
+            default "255.255.255.0"
+            depends on ETH_USE_STATIC_IP
+
+        config ETH_STATIC_GW
+            string "Default gateway"
+            default "192.168.1.1"
+            depends on ETH_USE_STATIC_IP
+    endmenu
+
+    menu "Wi-Fi fallback"
+        config GATEWAY_WIFI_DEBUG_PROV
+            bool "Ghi debug Wi-Fi credentials vào NVS lúc boot"
+            default n
+            help
+                Chỉ dùng khi development/test. Ghi SSID+password vào NVS namespace
+                "wifi_cfg" một lần nếu chưa có. Tắt trước khi build production.
+
+        config GATEWAY_WIFI_DEBUG_SSID
+            string "Debug SSID"
+            default "MyWifi"
+            depends on GATEWAY_WIFI_DEBUG_PROV
+
+        config GATEWAY_WIFI_DEBUG_PASS
+            string "Debug password"
+            default "password"
+            depends on GATEWAY_WIFI_DEBUG_PROV
+    endmenu
+
+    config GATEWAY_THREAD_AUTO_START
+        bool "Tự động join mạng Thread khi khởi động"
+        default n
+        help
+            Nếu bật, gateway sẽ gọi otThreadSetEnabled(true) ngay sau khi
+            OpenThread stack khởi động xong. Dataset phải đã được lưu trong NVS.
+            Để tắt và dùng CLI (qua UART0) để set dataset thủ công.
+
+    config GATEWAY_THREAD_NETWORK_NAME
+        string "Thread network name (dùng khi auto-start)"
+        default "GatewayNet"
+        depends on GATEWAY_THREAD_AUTO_START
+
+    config GATEWAY_THREAD_CHANNEL
+        int "Thread channel (11-26)"
+        default 15
+        range 11 26
+        depends on GATEWAY_THREAD_AUTO_START
+
+    config GATEWAY_THREAD_PAN_ID
+        hex "Thread PAN ID (0x0001-0xFFFE)"
+        default 0xDEAD
+        range 0x0001 0xFFFE
+        depends on GATEWAY_THREAD_AUTO_START
+
+endmenu

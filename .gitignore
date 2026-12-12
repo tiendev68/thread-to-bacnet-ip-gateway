@@ -1,0 +1,68 @@
+# =============================================================
+# Thread ↔ BACnet/IP Gateway  —  .gitignore
+# ESP-IDF v5.5.4 / ESP32-S3 + ESP32-H2
+# =============================================================
+
+# --- ESP-IDF build output ---
+build/
+sdkconfig
+sdkconfig.old
+*.bin
+*.elf
+*.map
+bootloader.bin
+partition-table.bin
+
+# --- IDF Component Manager (auto-downloaded by idf.py) ---
+managed_components/
+dependencies.lock
+
+# --- ESP-IDF components copied locally ---
+# Mỗi project có 110 ESP-IDF components trong components/ (copy từ $IDF_PATH).
+# Không cần commit — builder dùng $IDF_PATH trực tiếp.
+# NGOẠI LỆ: gateway_app/components/bacnet_stack/ là component tùy chỉnh, GIỮ LẠI.
+gateway_app/components/*
+!gateway_app/components/bacnet_stack
+!gateway_app/components/bacnet_stack/**
+end_device/components/*
+ot_rcp/components/*
+
+# --- Python / idf.py cache ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# --- OS artifacts ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor ---
+*.swp
+*.swo
+*~
+.idea/
+
+# --- Các file tạm / log ---
+*.log
+idf-*.txt
+<<<<<<< HEAD
+# Local and unnecessary project files
+.vscode/
+svg/
+CLAUDE.md
+BACNET_PORTING.md
+=======
+# Local and unnecessary project files
+.vscode/
+svg/
+CLAUDE.md
+BACNET_PORTING.md
+>>>>>>> b039666d94f04bbf33607cee1a6f01aaa2dc5dcd
+
+# Personal notes
+/Note.txt
+
+# IDE and editor settings
+**/.vscode/

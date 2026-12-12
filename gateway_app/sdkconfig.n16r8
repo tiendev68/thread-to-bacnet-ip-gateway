@@ -1,0 +1,17 @@
+# gateway_app/sdkconfig.n16r8  —  Overrides cho ESP32-S3-N16R8 devkit
+#
+# Dùng KÈM sdkconfig.defaults (không thay thế):
+#   idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.n16r8" build flash monitor
+#
+# KHÔNG dùng cho PCB thực tế (CLAUDE.md) — build bình thường với sdkconfig.defaults.
+#
+# Khác so với hardware thực:
+#   • PSRAM: OPI/Octal (N16R8) thay vì Quad APS6404  ← nguyên nhân crash
+#   • Không có W5500: ETH không link, net_mgr fallback sang Wi-Fi sau 15 s
+#   • Không có H2 RCP: Thread bị disable, BACnet tiếp tục (rcp_failure_no_restart)
+
+# ── PSRAM: N16R8 dùng OPI (octal), không phải quad ──────────────────────────
+CONFIG_SPIRAM_MODE_OCT=y
+
+# ── Wi-Fi credentials: dùng wifi_nvs.csv thay vì hardcode trong firmware ─────
+# CONFIG_GATEWAY_WIFI_DEBUG_PROV is not set

@@ -1,0 +1,22 @@
+# ot_rcp/sdkconfig.defaults  (ESP32-H2)
+
+CONFIG_IDF_TARGET="esp32h2"
+
+# RCP qua UART (mặc định của ot_rcp)
+CONFIG_OPENTHREAD_RCP_UART=y
+# CONFIG_OPENTHREAD_RCP_SPI is not set
+
+# Tối ưu kích thước (theo README ot_rcp)
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Chân UART link RCP KHÔNG đặt ở đây mà trong esp_ot_config.h:
+#     radio_uart_config = {
+#         .port            = 1,        // UART1 — KHÔNG dùng UART0 (đang là console GPIO23/24)
+#         .uart_config     = { .baud_rate = 460800,
+#                              .flow_ctrl = UART_HW_FLOWCTRL_CTS_RTS, ... },
+#         .rx_pin          = 4,        // <- S3 TX(18)
+#         .tx_pin          = 5,        // -> S3 RX(17)
+#         .rts_pin         = 1,        // -> S3 CTS(15)
+#         .cts_pin         = 0,        // <- S3 RTS(16)
+#     };
+# Giữ UART0 (GPIO24 TX / GPIO23 RX) làm console/nạp qua header J5.

@@ -1,0 +1,4 @@
+key,type,encoding,value
+wifi_cfg,namespace,,
+ssid,data,string,SSID
+pass,data,string,PASSWORD

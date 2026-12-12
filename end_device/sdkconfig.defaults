@@ -1,0 +1,27 @@
+# end_device sdkconfig.defaults — ESP32-H2 standalone Thread end-device
+CONFIG_IDF_TARGET="esp32h2"
+
+# OpenThread — native radio (H2 built-in 802.15.4)
+CONFIG_OPENTHREAD_ENABLED=y
+CONFIG_OPENTHREAD_FTD=y
+CONFIG_OPENTHREAD_LOG_LEVEL_NOTE=y
+
+# UART0 console (USB-C on H2 Super Mini → maps to USB-Serial)
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Flash size (H2 Super Mini = 4MB)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# FreeRTOS tick
+CONFIG_FREERTOS_HZ=1000
+
+# sys_evt task stack — handler OPENTHREAD_EVENT_START làm nhiều việc nặng
+# (dataset apply, CoAP register, Thread enable) nên cần stack lớn hơn default 2048
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096
+
+# mbedTLS CMAC — required by OpenThread PBKDF2 (otPlatCryptoPbkdf2GenerateKey)
+CONFIG_MBEDTLS_CMAC_C=y
+
+# Thread dataset — copied from gateway log when it first becomes leader.
+# Dataset: ch=15, PAN=0xDEAD, name=GatewayNet, key=00112233...
+CONFIG_ENDDEV_DATASET_HEX="DATASET"

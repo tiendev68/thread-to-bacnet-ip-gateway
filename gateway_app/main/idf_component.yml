@@ -1,0 +1,11 @@
+## IDF Component Manager Manifest File
+dependencies:
+  idf:
+    version: ">=5.5.4"
+
+  # --- Thêm khi cần esp_rcp_update (P1 extended / P2) ---
+  # Bỏ comment dòng dưới và chạy: idf.py update-dependencies
+  # Cần internet để tải lần đầu.
+
+  espressif/esp_rcp_update:
+    version: ">=1.0.0"

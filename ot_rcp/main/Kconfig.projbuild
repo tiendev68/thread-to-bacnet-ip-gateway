@@ -1,0 +1,37 @@
+menu "OpenThread RCP Example"
+
+    config OPENTHREAD_UART_PIN_MANUAL
+        bool "Configure RCP UART pin manually"
+        default y
+        help
+            Select this to choose UART pin manually
+
+    config OPENTHREAD_UART_RX_PIN
+        int "UART1 RX pin (H2 receives from S3 TX)"
+        depends on OPENTHREAD_UART_PIN_MANUAL
+        default 4
+        range 0 27
+
+    config OPENTHREAD_UART_TX_PIN
+        int "UART1 TX pin (H2 sends to S3 RX)"
+        depends on OPENTHREAD_UART_PIN_MANUAL
+        default 5
+        range 0 27
+
+    config OPENTHREAD_UART_RTS_PIN
+        int "UART1 RTS pin"
+        depends on OPENTHREAD_UART_PIN_MANUAL
+        default 0
+        range 0 27
+        help
+            RTS output from H2 → CTS input on S3.
+
+    config OPENTHREAD_UART_CTS_PIN
+        int "UART1 CTS pin"
+        depends on OPENTHREAD_UART_PIN_MANUAL
+        default 1
+        range 0 27
+        help
+            CTS input to H2 ← RTS output from S3.
+
+endmenu

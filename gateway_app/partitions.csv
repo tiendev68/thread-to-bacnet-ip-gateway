@@ -1,0 +1,6 @@
+# Name,   Type, SubType,  Offset,   Size,   Flags
+# Flash 16MB — thoải mái phân vùng
+nvs,       data, nvs,      0x9000,   0x6000,
+phy_init,  data, phy,      0xF000,   0x1000,
+factory,   app,  factory,  0x20000,  3M,
+rcp_fw,    data, spiffs,   0x320000, 1M,

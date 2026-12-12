@@ -1,0 +1,19 @@
+{
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "idf.currentSetup": "D:\\ESP-IDF\\.espressif\\v5.5.4\\esp-idf",
+  "idf.openOcdConfigs": [
+    "board/esp32h2-builtin.cfg"
+  ],
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32h2"
+  },
+  "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=**",
+    "--compile-commands-dir=d:\\thread_bacnet_gateway\\ot_rcp\\build"
+  ],
+  "dotnet.preferCSharpExtension": true,
+  "idf.flashType": "JTAG",
+  "idf.portWin": "COM10"
+}

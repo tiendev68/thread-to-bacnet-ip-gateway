@@ -1,0 +1,18 @@
+menu "End Device Configuration"
+
+config ENDDEV_DATASET_HEX
+    string "Active Dataset TLVs hex (from gateway log)"
+    default ""
+    help
+        Paste the hex string printed by the gateway:
+          "I (xxx) thread_coap: Active Dataset TLVs: xxxxxxxx..."
+        Leave empty to configure manually via serial (not yet implemented).
+
+config ENDDEV_COAP_INTERVAL_MS
+    int "CoAP POST interval (ms)"
+    default 5000
+    range 1000 60000
+    help
+        How often the end device POSTs temperature to /s/temp on the gateway.
+
+endmenu

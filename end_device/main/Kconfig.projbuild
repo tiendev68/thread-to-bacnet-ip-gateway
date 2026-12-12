@@ -1,0 +1,41 @@
+menu "End Device Configuration"
+
+config ENDDEV_DATASET_HEX
+    string "Active Dataset TLVs hex (from gateway log)"
+    default ""
+    help
+        Paste the hex string printed by the gateway when it becomes leader:
+          "I (xxx) gw_p1: Active Dataset TLVs: xxxxxxxx..."
+        Leave empty and the device will not join any Thread network.
+
+config ENDDEV_COAP_INTERVAL_MS
+    int "CoAP POST interval (ms)"
+    default 5000
+    range 1000 60000
+    help
+        How often the end device POSTs temperature to /s/temp on the gateway.
+
+config ENDDEV_GPIO_RELAY
+    int "GPIO pin for relay output (/a/relay)"
+    default 7
+    range 0 27
+    help
+        GPIO pin driven by CoAP PUT /a/relay from gateway.
+        0 = OFF, 1 = ON. Default GPIO7.
+
+config ENDDEV_URI_SUFFIX
+    string "URI suffix for this device's resources"
+    default ""
+    help
+        Appended to every sensor/actuator resource path so multiple
+        end-devices don't collide on the gateway's provisioning map
+        (e.g. "s/temp" -> "s/temp2"). Gateway only registers a CoAP
+        resource for URIs already present in its provisioning map at boot
+        (see thread_coap_init()) — before flashing a second device with a
+        non-empty suffix, POST the new URIs to the gateway's /api/map
+        (wildcard EUI64) and reboot the gateway first, otherwise this
+        device's requests will get 4.04 Not Found.
+        Leave empty for the first/original device (backward compatible:
+        paths stay exactly "s/temp", "s/motion", "a/relay", "a/fan").
+
+endmenu
